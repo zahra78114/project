@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Quiz – 5 Su’aalood</title>
+  <style>
+    /* Body */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    /* Quiz Container */
+    .quiz-container {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      width: 400px;
+      text-align: center;
+    }
+
+    /* Quiz Title */
+    h2 {
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    /* Question */
+    #question {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #444;
+    }
+
+    /* Buttons */
+    button {
+      display: block;
+      width: 80%;
+      margin: 10px auto;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: #6c63ff;
+      color: white;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #574b90;
+      transform: scale(1.05);
+    }
+
+    /* Result */
+    #result {
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    /* Score */
+    #score {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 20px;
+      color: #6c63ff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-container">
+    <h2>JavaScript Basic Quiz – 5 Su’aalood</h2>
+
+    <p id="question">Su’aasha halkan ayey ku soo baxeysaa</p>
+
+    <button onclick="answer('A')" id="btnA"></button>
+    <button onclick="answer('B')" id="btnB"></button>
+    <button onclick="answer('C')" id="btnC"></button>
+    <button onclick="answer('D')" id="btnD"></button>
+
+    <p id="result"></p>
+    <p id="score"></p>
+  </div>
+
+  <script>
+    const quiz = [
+      { question: "JavaScript waa maxay?", A:"Programming Language", B:"Browser", C:"Game", D:"OS", correct:"A" },
+      { question: "HTML maxaa loo isticmaalaa?", A:"Logic", B:"Structure", C:"Design", D:"Database", correct:"B" },
+      { question: "CSS maxay qabataa?", A:"Design", B:"Logic", C:"Server", D:"Database", correct:"A" },
+      { question: "if statement waa maxay?", A:"Loop", B:"Condition", C:"Variable", D:"Function", correct:"B" },
+      { question: "console.log() waxa loo isticmaalaa?", A:"User input", B:"Alert", C:"Print in console", D:"Create variable", correct:"C" }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    function loadQuestion() {
+      document.getElementById("question").innerHTML = quiz[current].question;
+      document.getElementById("btnA").innerHTML = "A. " + quiz[current].A;
+      document.getElementById("btnB").innerHTML = "B. " + quiz[current].B;
+      document.getElementById("btnC").innerHTML = "C. " + quiz[current].C;
+      document.getElementById("btnD").innerHTML = "D. " + quiz[current].D;
+      document.getElementById("result").innerHTML = "";
+    }
+
+    function answer(choice) {
+      if (choice === quiz[current].correct) {
+        score++;
+        document.getElementById("result").innerHTML = "✅ Sax!";
+      } else {
+        document.getElementById("result").innerHTML = "❌ Qalad!";
+      }
+
+      current++;
+
+      if (current < quiz.length) {
+        setTimeout(loadQuestion, 1000);
+      } else {
+        setTimeout(showScore, 1000);
+      }
+    }
+
+    function showScore() {
+      document.getElementById("question").innerHTML = "Quiz wuu dhammaaday 🎉";
+      document.getElementById("btnA").style.display = "none";
+      document.getElementById("btnB").style.display = "none";
+      document.getElementById("btnC").style.display = "none";
+      document.getElementById("btnD").style.display = "none";
+      document.getElementById("result").style.display = "none";
+      document.getElementById("score").innerHTML = "Score-kaaga: " + score + "/" + quiz.length;
+    }
+
+    // Load first question
+    loadQuestion();
+  </script>
+
+</body>
+</html>
